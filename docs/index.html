@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SiteMate – AI assistant for construction site managers</title>
+<meta name="description" content="SiteMate turns site voice notes, daily reports and emails into cited summaries, progress alerts and ready-to-review delay notices. A 48-hour hackathon project.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23FFC400'/><path d='M8 20a8 8 0 0 1 16 0z M6 20h20v3H6z' fill='%23141414'/></svg>">
+<style>
+  :root { --bg:#111214; --panel:#1b1c1f; --line:#2b2d31; --ink:#f4f4f2; --muted:#a6a7ab; --hi:#ffc400; --red:#ef4444; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; }
+  body { background:var(--bg); color:var(--ink); font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  a { color:var(--hi); }
+  .wrap { max-width:1120px; margin:0 auto; padding:0 24px; }
+  .stripe { height:10px; background:repeating-linear-gradient(-45deg,var(--hi) 0 14px,#111 14px 28px); }
+  nav { display:flex; align-items:center; justify-content:space-between; padding:18px 0; }
+  .logo { display:flex; align-items:center; gap:10px; font-weight:800; font-size:20px; color:var(--ink); text-decoration:none; }
+  .logo b { width:34px; height:34px; border-radius:9px; background:var(--hi); display:grid; place-items:center; color:#111; font-size:18px; }
+  nav .links a { color:var(--muted); text-decoration:none; margin-left:22px; font-size:15px; }
+  nav .links a:hover { color:var(--ink); }
+  header.hero { padding:56px 0 40px; display:grid; grid-template-columns:1.05fr 1fr; gap:48px; align-items:center; }
+  .tag { display:inline-block; background:var(--hi); color:#111; font-weight:700; font-size:13px; padding:5px 12px; border-radius:99px; }
+  h1 { font-size:clamp(40px,6vw,68px); line-height:1.02; letter-spacing:-1.5px; margin:18px 0 14px; }
+  h1 span { color:var(--hi); }
+  .lead { font-size:19px; color:#d6d6d3; max-width:520px; }
+  .cta { margin-top:28px; display:flex; flex-wrap:wrap; gap:12px; }
+  .btn { display:inline-flex; align-items:center; gap:8px; padding:12px 20px; border-radius:12px; font-weight:700; text-decoration:none; font-size:15px; }
+  .btn.primary { background:var(--hi); color:#111; }
+  .btn.ghost { border:1px solid var(--line); color:var(--ink); }
+  .btn:hover { filter:brightness(1.08); }
+  .shot { border-radius:16px; border:1px solid var(--line); box-shadow:0 30px 80px -30px #000; width:100%; display:block; }
+  section { padding:64px 0; border-top:1px solid var(--line); }
+  h2 { font-size:32px; letter-spacing:-.5px; margin-bottom:10px; }
+  .sub { color:var(--muted); max-width:640px; margin-bottom:32px; }
+  .kicker { color:var(--hi); font-weight:700; font-size:13px; letter-spacing:1.5px; text-transform:uppercase; margin-bottom:8px; }
+  video { width:100%; border-radius:16px; border:1px solid var(--line); background:#000; display:block; }
+  .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:24px; }
+  .card .n { width:34px; height:34px; border-radius:50%; background:var(--hi); color:#111; font-weight:800; display:grid; place-items:center; margin-bottom:14px; }
+  .card h3 { font-size:19px; margin-bottom:6px; }
+  .card p { color:var(--muted); font-size:15px; }
+  .compare { width:100%; border-collapse:collapse; background:var(--panel); border-radius:16px; overflow:hidden; border:1px solid var(--line); }
+  .compare th, .compare td { text-align:left; padding:14px 18px; border-bottom:1px solid var(--line); font-size:15px; vertical-align:top; }
+  .compare th { color:var(--muted); font-weight:600; font-size:13px; text-transform:uppercase; letter-spacing:1px; }
+  .compare td:first-child { color:var(--muted); }
+  .compare tr:last-child td { border-bottom:0; }
+  .gallery { display:grid; grid-template-columns:2fr 1fr; gap:18px; align-items:start; }
+  .gallery figure { margin:0; }
+  figcaption { color:var(--muted); font-size:14px; margin-top:8px; }
+  .gallery .row2 { grid-column:1 / -1; display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  .rules { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+  .stack { display:flex; flex-wrap:wrap; gap:10px; }
+  .chip { border:1px solid var(--line); background:var(--panel); padding:8px 14px; border-radius:99px; font-size:14px; }
+  .chip b { color:var(--hi); font-weight:700; margin-right:6px; }
+  .flow { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:24px; font-weight:700; }
+  .flow span { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:12px 16px; }
+  .flow span.hl { background:var(--hi); color:#111; border-color:var(--hi); }
+  .flow i { color:var(--muted); font-style:normal; }
+  footer { border-top:1px solid var(--line); padding:36px 0 48px; color:var(--muted); font-size:14px; }
+  footer p + p { margin-top:6px; }
+  @media (max-width:860px) {
+    header.hero, .gallery, .steps, .rules, .gallery .row2 { grid-template-columns:1fr; }
+    nav .links { display:none; }
+  }
+</style>
+</head>
+<body>
+<div class="stripe"></div>
+<div class="wrap">
+  <nav>
+    <a class="logo" href="#"><b>⛑</b>SiteMate</a>
+    <div class="links"><a href="#demo">Demo</a><a href="#how">How it works</a><a href="#screens">Screens</a><a href="#stack">Stack</a><a href="https://github.com/jansiethirajan12/construction-assistant">GitHub</a></div>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <span class="tag">48-hour hackathon · Challenge B</span>
+      <h1>You talk. It writes. <span>You decide.</span></h1>
+      <p class="lead">SiteMate is an AI assistant for construction site managers. It turns voice notes, daily reports and emails into cited summaries, progress alerts and ready-to-review delay notices, so the paperwork is done before the notice deadline.</p>
+      <div class="cta">
+        <a class="btn primary" href="#demo">▶ Watch the demo</a>
+        <a class="btn ghost" href="https://github.com/jansiethirajan12/construction-assistant">View the code on GitHub</a>
+      </div>
+    </div>
+    <img class="shot" src="screenshots/01-today-desktop.png" alt="SiteMate Today page: 3 things need you, with an incident on excavator EX-02 in Zone B">
+  </header>
+</div>
+
+<section id="demo">
+  <div class="wrap">
+    <p class="kicker">Demo</p>
+    <h2>A Tuesday on site, starring Bruno the excavator</h2>
+    <p class="sub">Bruno's hydraulic hose bursts at 10:01. Without SiteMate the paperwork runs until 21:30 and the notice window is closing. With SiteMate the foreman talks, the facts are structured, and a cited notice is ready for approval minutes later.</p>
+    <video controls preload="metadata" poster="screenshots/01-today-desktop.png">
+      <source src="media/sitemate-bruno-demo.mp4" type="video/mp4">
+      Your browser can't play this video. <a href="media/sitemate-bruno-demo.mp4">Download it</a>.
+    </video>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <p class="kicker">How it works</p>
+    <h2>Capture, understand, act</h2>
+    <p class="sub">One assistant, three steps. The person on site stays in charge of every decision.</p>
+    <div class="steps">
+      <div class="card"><div class="n">1</div><h3>Talk or type</h3><p>The foreman dictates what happened: "EX-02 hose burst, three workers stopped". SiteMate turns it into structured facts: machine, zone, time, people affected.</p></div>
+      <div class="card"><div class="n">2</div><h3>Compare with the plan</h3><p>Signed quantities are checked against the baseline (65 m³ done, 100 m³ planned). The agent finds the passages that explain the shortfall and scores its confidence.</p></div>
+      <div class="card"><div class="n">3</div><h3>Draft, review, sign</h3><p>A delay notice is drafted from verified facts only, each one cited. Missing facts are flagged. The manager edits, approves and exports to PDF or Word.</p></div>
+    </div>
+    <div style="margin-top:28px">
+      <table class="compare">
+        <tr><th>Without SiteMate</th><th>With SiteMate</th></tr>
+        <tr><td>Compare today's report with the plan by hand</td><td>The app compares the signed quantity with the plan and flags the shortfall</td></tr>
+        <tr><td>Dig through emails and diaries to find out why work stopped</td><td>The app finds the passages that explain it and shows how confident it is</td></tr>
+        <tr><td>Write a delay notice from scratch, late at night</td><td>The app drafts the notice, names the deadline and cites its evidence</td></tr>
+        <tr><td>Piece together what happened yesterday</td><td>A daily recap, built at 06:00, replays the day like a story</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="screens">
+  <div class="wrap">
+    <p class="kicker">Screens</p>
+    <h2>Designed for the site, not the office</h2>
+    <p class="sub">A Hi-Vis design system, mobile-first, with separate screens for foreman, site manager and approver.</p>
+    <div class="gallery">
+      <figure><img class="shot" src="screenshots/03-recap-design.png" alt="Daily recap design: the day hour by hour, what went well, what went wrong"><figcaption>Daily recap: yesterday as a story, with every fact linked to its source (design mockup)</figcaption></figure>
+      <figure><img class="shot" src="screenshots/02-today-mobile.png" alt="Today page on a phone"><figcaption>Today, on the phone in the site manager's pocket</figcaption></figure>
+      <div class="row2">
+        <figure><img class="shot" src="screenshots/04-performance-design.png" alt="Performance design: plan versus forecast timeline"><figcaption>Performance: plan vs forecast, SPI and critical path (design mockup)</figcaption></figure>
+        <figure><img class="shot" src="screenshots/05-recap-mobile-design.png" alt="Daily recap on mobile design"><figcaption>Recap on mobile (design mockup)</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="kicker">Trust by design</p>
+    <h2>Three rules keep it honest</h2>
+    <p class="sub">Formal notices can cost money if they are wrong, so the AI is boxed in.</p>
+    <div class="rules">
+      <div class="card"><h3>Numbers come from code</h3><p>Quantities, shortfalls, percentages and dates are calculated by ordinary, tested code. The AI only reads text and writes wording.</p></div>
+      <div class="card"><h3>Everything is cited</h3><p>Each statement points to the exact page, row or quote it came from. A statement with no source is thrown away.</p></div>
+      <div class="card"><h3>A human decides</h3><p>SiteMate drafts and suggests. It gives no legal advice and never sends anything on its own.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="stack">
+  <div class="wrap">
+    <p class="kicker">Under the hood</p>
+    <h2>App → API → Agent</h2>
+    <div class="flow"><span>Next.js app<br><small style="font-weight:400;color:var(--muted)">web + Android</small></span><i>→</i><span>FastAPI<br><small style="font-weight:400;color:var(--muted)">one entry point</small></span><i>→</i><span class="hl">LangGraph agent<br><small style="font-weight:400">the pipeline</small></span><i>→</i><span>Claude · PostgreSQL · Whisper</span></div>
+    <div class="stack" style="margin-top:28px">
+      <span class="chip"><b>Frontend</b>Next.js 15 · React · TypeScript · Tailwind · shadcn/ui</span>
+      <span class="chip"><b>Mobile</b>Capacitor (Android)</span>
+      <span class="chip"><b>API</b>FastAPI · Python</span>
+      <span class="chip"><b>Agent</b>LangGraph</span>
+      <span class="chip"><b>LLM</b>Claude Sonnet · Opus</span>
+      <span class="chip"><b>Data</b>PostgreSQL on Supabase</span>
+      <span class="chip"><b>Speech</b>Whisper (runs locally)</span>
+      <span class="chip"><b>Export</b>PDF · Word</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><b style="color:var(--ink)">SiteMate</b> was built in 48 hours (November 2026) by Sahithi Chowdary B, Athish BL, Vishwajeeth P, Jansi Rani and teammates.</p>
+    <p>Code: <a href="https://github.com/jansiethirajan12/construction-assistant">jansiethirajan12/construction-assistant</a> (fork of <a href="https://github.com/sahithichowdaryB/construction-assistant">the team repository</a>). All project data shown is fictional. SiteMate supports drafting only and gives no legal advice.</p>
+  </div>
+</footer>
+<div class="stripe"></div>
+</body>
+</html>

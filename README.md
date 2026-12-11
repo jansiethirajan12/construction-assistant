@@ -3,6 +3,8 @@
 > **In one sentence:** SiteMate turns what happens on a building site (a voice note, a daily report, an email) into a clear decision, a cited summary or a ready-to-review letter, and keeps the site manager in charge of every final call.
 
 > Built in 48 hours by a team of five for hackathon Challenge B, "AI Site Manager Assistant for Documentation, Daily Reports and Claims" (November 2026). This repository is a fork of the team repository [sahithichowdaryB/construction-assistant](https://github.com/sahithichowdaryB/construction-assistant).
+>
+> **Project page with the demo video:** https://jansiethirajan12.github.io/construction-assistant/
 
 ## Screenshots
 
