@@ -2,6 +2,20 @@
 
 > **In one sentence:** SiteMate turns what happens on a building site (a voice note, a daily report, an email) into a clear decision, a cited summary or a ready-to-review letter, and keeps the site manager in charge of every final call.
 
+> Built in 48 hours by a team of five for hackathon Challenge B, "AI Site Manager Assistant for Documentation, Daily Reports and Claims" (November 2026). This repository is a fork of the team repository [sahithichowdaryB/construction-assistant](https://github.com/sahithichowdaryB/construction-assistant).
+
+## Screenshots
+
+| Today: the site manager's morning dashboard | On a phone |
+| --- | --- |
+| ![Today page on desktop](docs/screenshots/01-today-desktop.png) | ![Today page on a phone](docs/screenshots/02-today-mobile.png) |
+
+Design mockups made during the hackathon:
+
+| Daily recap | Performance: plan vs forecast |
+| --- | --- |
+| ![Daily recap design](docs/screenshots/03-recap-design.png) | ![Performance design](docs/screenshots/04-performance-design.png) |
+
 ## The problem it solves
 
 Site managers spend a large part of their week on paperwork: reading daily reports, checking progress against the plan, chasing the cause of a delay, and writing formal letters (delay notices, extra-cost notices, notices of concern). The facts are scattered across site diaries, meeting minutes, emails, photos and PDFs. It is slow work, it is easy to miss a deadline, and a weak letter can cost money.
@@ -324,3 +338,7 @@ cd frontend && npm run lint && npm run typecheck         # web app checks
 
 - All project data is fictional. No real company documents, notices or messages are used or sent.
 - SiteMate supports drafting only. It gives no legal advice, and the final review always belongs to the site manager and the company.
+
+## Team
+
+Built by Sahithi Chowdary B, Athish BL, Vishwajeeth P, Jansi Rani and teammates. See the [commit history](https://github.com/sahithichowdaryB/construction-assistant/commits/main) for who built what.
